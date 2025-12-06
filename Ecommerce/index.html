@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewJoo - Premium Coffee Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>BrewJoo</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="products.html">Shop Coffee</a>
+                <a href="categories.html">Collections</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="user.html#cart" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="#" class="user-icon" id="user-dropdown-toggle">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <div class="form-header">
+                            <button type="button" class="form-close" id="form-close"></button>
+                        </div>
+                        <div class="dropdown-tabs">
+                            <div class="dropdown-tab active" data-form="login">Login</div>
+                            <div class="dropdown-tab" data-form="register">Register</div>
+                        </div>
+                        <form class="dropdown-form active" id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="dropdown-submit">Login</button>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                            <div class="form-divider">or</div>
+                            <div class="social-login">
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </a>
+                            </div>
+                        </form>
+                        <form class="dropdown-form" id="register-form">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <button type="submit" class="dropdown-submit">Register</button>
+                            <div class="form-divider">or</div>
+                            <div class="social-login">
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menu-toggle">
+                    <div class="hamburger">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Discover Premium Coffee</h1>
+                <p>Expertly roasted beans delivered fresh to your door</p>
+                <a href="products.html" class="cta-button">Shop Now</a>
+            </div>
+        </section>
+
+        <section class="categories">
+            <h2>Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="assets/images/coffebeans.jpg" alt="Coffee Beans">
+                    <h3>Coffee Beans</h3>
+                </div>
+                <div class="category-card">
+                    <img src="assets/images/Coffee Accessories and Tools for Home Brewing.jpg" alt="Brewing Equipment">
+                    <h3>Brewing Equipment</h3>
+                </div>
+                <div class="category-card">
+                    <img src="assets/images/accessories.jpg" alt="Accessories">
+                    <h3>Accessories</h3>
+                </div>
+                <div class="category-card">
+                    <img src="assets/images/giftsets.jpg" alt="Gift Sets">
+                    <h3>Gift Sets</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="coffee-features">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Free Shipping</h3>
+                    <p>On orders over ₱50</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-coffee"></i>
+                    <h3>Fresh Roasted</h3>
+                    <p>Roasted to order</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Ethically Sourced</h3>
+                    <p>Direct trade coffee</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-medal"></i>
+                    <h3>Quality Guaranteed</h3>
+                    <p>100% satisfaction</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About BrewHub</h3>
+                <p>Your destination for premium coffee beans and brewing equipment.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="brewing-guide.php">Brewing Guide</a></li>
+                    <li><a href="coffee-origins.php">Coffee Origins</a></li>
+                    <li><a href="shipping.php">Shipping Info</a></li>
+                    <li><a href="returns.php">Returns Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> hello@brewhub.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Roasters District</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 BrewJoo. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/mobile-menu.js"></script>
+    <script>
+        // Check if user has visited landing page
+        if (!localStorage.getItem('hasVisitedLanding')) {
+            window.location.href = 'landing.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BrewJoo</title><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BrewHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+    <div id="overlay"></div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>BrewHub Admin</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop Coffee</a>
+                <a href="categories.html">Collections</a>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="user.html#cart" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="#" class="user-icon" id="user-dropdown-toggle">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <!-- Dropdown content same as navbar.html -->
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menu-toggle">
+                    <div class="hamburger">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-hero">
+            <div class="hero-content">
+                <h1>Admin Dashboard</h1>
+                <p>Manage your store, products, and users</p>
+            </div>
+        </section>
+
+        <section class="admin-dashboard">
+            <div class="dashboard-container">
+                <!-- Admin Sidebar Navigation -->
+                <div class="dashboard-nav">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 id="admin-name">Admin Panel</h3>
+                    </div>
+                    <nav class="dashboard-menu">
+                        <a href="#overview" class="active" data-section="overview">
+                            <i class="fas fa-chart-line"></i> Overview
+                        </a>
+                        <a href="#products" data-section="products">
+                            <i class="fas fa-coffee"></i> Products
+                        </a>
+                        <a href="#orders" data-section="orders">
+                            <i class="fas fa-shopping-bag"></i> Orders
+                        </a>
+                        <a href="#users" data-section="users">
+                            <i class="fas fa-users"></i> Users
+                        </a>
+                        <a href="#categories" data-section="categories">
+                            <i class="fas fa-tags"></i> Categories
+                        </a>
+                        <a href="#settings" data-section="settings">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="dashboard-content">
+                    <!-- Overview Section -->
+                    <div class="dashboard-section active" id="overview-section">
+                        <div class="section-header">
+                            <h2>Dashboard Overview</h2>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <i class="fas fa-shopping-cart"></i>
+                                <h3>Total Orders</h3>
+                                <p id="total-orders">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-users"></i>
+                                <h3>Total Users</h3>
+                                <p id="total-users">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-coffee"></i>
+                                <h3>Products</h3>
+                                <p id="total-products">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-dollar-sign"></i>
+                                <h3>Revenue</h3>
+                                <p id="total-revenue">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Section -->
+                    <div class="dashboard-section" id="products-section">
+                        <div class="section-header">
+                            <h2>Manage Products</h2>
+                            <div class="header-actions">
+                                <div class="search-box">
+                                    <input type="text" id="product-search" placeholder="Search products...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <select id="category-filter" class="form-control">
+                                    <option value="">All Categories</option>
+                                    <option value="coffee-beans">Coffee Beans</option>
+                                    <option value="ground-coffee">Ground Coffee</option>
+                                    <option value="coffee-equipment">Coffee Equipment</option>
+                                </select>
+                                <button class="action-btn primary" id="add-product-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Product
+                            </button>
+                            </div>
+                        </div>
+
+                        <div class="bulk-actions">
+                            <div class="bulk-actions-left">
+                                <input type="checkbox" id="select-all-products">
+                                <select id="bulk-action" class="form-control">
+                                    <option value="">Bulk Actions</option>
+                                    <option value="delete">Delete Selected</option>
+                                    <option value="update-status">Update Status</option>
+                                </select>
+                            </div>
+                            <div class="bulk-actions-right">
+                                <span class="total-products">Total: <span id="total-products">0</span> products</span>
+                                <span class="low-stock">Low Stock: <span id="low-stock-products">0</span> products</span>
+                                <span class="inventory-value">Total Value: <span id="total-inventory-value">₱0.00</span></span>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                        <div class="table-responsive">
+                                <table>
+                                <thead>
+                                    <tr>
+                                            <th width="40">
+                                                <input type="checkbox" id="select-all-header">
+                                            </th>
+                                        <th>Image</th>
+                                            <th class="sortable" data-sort="name">Name <i class="fas fa-sort"></i></th>
+                                            <th class="sortable" data-sort="category">Category <i class="fas fa-sort"></i></th>
+                                            <th class="sortable" data-sort="price">Price <i class="fas fa-sort"></i></th>
+                                            <th class="sortable" data-sort="stock">Stock <i class="fas fa-sort"></i></th>
+                                            <th class="sortable" data-sort="status">Status <i class="fas fa-sort"></i></th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="products-list">
+                                        <!-- Products will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Form Modal -->
+                    <div id="product-modal" class="modal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2 id="product-form-title">Add New Product</h2>
+                                <button class="modal-close" data-modal="product-modal">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="product-form" class="form-container">
+                                    <div class="form-group">
+                                        <label for="product-name">Product Name</label>
+                                        <input type="text" id="product-name" name="product-name" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="product-category">Category</label>
+                                        <select id="product-category" name="product-category" class="form-control" required>
+                                            <option value="">Select Category</option>
+                                            <option value="coffee-beans">Coffee Beans</option>
+                                            <option value="ground-coffee">Ground Coffee</option>
+                                            <option value="coffee-equipment">Coffee Equipment</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="product-price">Price (₱)</label>
+                                            <input type="number" id="product-price" name="product-price" class="form-control" min="0" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="product-stock">Stock</label>
+                                            <input type="number" id="product-stock" name="product-stock" class="form-control" min="0" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="product-status">Status</label>
+                                        <select id="product-status" name="product-status" class="form-control" required>
+                                            <option value="active">Active</option>
+                                            <option value="draft">Draft</option>
+                                            <option value="archived">Archived</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="product-description">Description</label>
+                                        <textarea id="product-description" name="product-description" class="form-control" rows="4" required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="product-image">Product Image</label>
+                                        <input type="file" id="product-image" name="product-image" class="form-control" accept="image/*">
+                                        <div id="image-preview" class="image-preview"></div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="action-btn secondary" data-modal="product-modal">Cancel</button>
+                                <button type="submit" form="product-form" class="action-btn primary">Save Product</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Details Modal -->
+                    <div id="product-details-modal" class="modal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Product Details</h2>
+                                <button class="modal-close" data-modal="product-details-modal">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="product-details-content">
+                                    <!-- Product details will be loaded dynamically -->
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="action-btn secondary" data-modal="product-details-modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bulk Status Update Modal -->
+                    <div id="bulk-status-modal" class="modal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Update Product Status</h2>
+                                <button class="modal-close" data-modal="bulk-status-modal">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="bulk-status-form" class="form-container">
+                                    <div class="form-group">
+                                        <label for="bulk-status">Status</label>
+                                        <select id="bulk-status" name="bulk-status" class="form-control" required>
+                                            <option value="active">Active</option>
+                                            <option value="draft">Draft</option>
+                                            <option value="archived">Archived</option>
+                                        </select>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="action-btn secondary" data-modal="bulk-status-modal">Cancel</button>
+                                <button type="submit" form="bulk-status-form" class="action-btn primary">Update Status</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Website Content Section -->
+                    <div class="dashboard-section" id="website-content-section">
+                        <h2>Website Content</h2>
+                        <div class="content-sections">
+                            <!-- Website content sections will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div class="dashboard-section" id="orders-section">
+                        <div class="section-header">
+                            <h2>Order Management</h2>
+                        </div>
+                        <div class="orders-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-list">
+                                    <!-- Orders will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Users Section -->
+                    <div class="dashboard-section" id="users-section">
+                        <div class="section-header">
+                            <h2>User Management</h2>
+                        </div>
+                        <div class="users-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-list">
+                                    <!-- Users will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Categories Section -->
+                    <div class="dashboard-section" id="categories-section">
+                        <div class="section-header">
+                            <h2>Category Management</h2>
+                            <button class="add-btn" id="add-category-btn">
+                                <i class="fas fa-plus"></i> Add Category
+                            </button>
+                        </div>
+                        <div class="categories-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Products</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categories-list">
+                                    <!-- Categories will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div class="dashboard-section" id="settings-section">
+                        <div class="section-header">
+                            <h2>Store Settings</h2>
+                        </div>
+                        <div class="settings-form">
+                            <form id="store-settings-form">
+                                <div class="form-group">
+                                    <label for="store-name">Store Name</label>
+                                    <input type="text" id="store-name" name="store-name" value="BrewHub">
+                                </div>
+                                <div class="form-group">
+                                    <label for="store-email">Store Email</label>
+                                    <input type="email" id="store-email" name="store-email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="store-phone">Store Phone</label>
+                                    <input type="tel" id="store-phone" name="store-phone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="store-address">Store Address</label>
+                                    <textarea id="store-address" name="store-address"></textarea>
+                                </div>
+                                <button type="submit" class="save-btn">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/user-management.js"></script>
+    <script src="assets/js/product-management.js"></script>
+</body>
+</html> 

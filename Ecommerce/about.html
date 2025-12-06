@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - BrewJoo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+</head>
+<body>
+    <div id="overlay"></div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>BrewJoo</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop Coffee</a>
+                <a href="categories.html">Collections</a>
+                <a href="about.html" class="active">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="user.html#cart" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="#" class="user-icon" id="user-dropdown-toggle">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <div class="form-header">
+                            <button type="button" class="form-close" id="form-close"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="dropdown-tabs">
+                            <div class="dropdown-tab active" data-form="login">Login</div>
+                            <div class="dropdown-tab" data-form="register">Register</div>
+                        </div>
+                        <form class="dropdown-form active" id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="dropdown-submit">Login</button>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                            <div class="form-divider">or</div>
+                            <div class="social-login">
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </a>
+                            </div>
+                        </form>
+                        <form class="dropdown-form" id="register-form">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <button type="submit" class="dropdown-submit">Register</button>
+                            <div class="form-divider">or</div>
+                            <div class="social-login">
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menu-toggle">
+                    <div class="hamburger">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-hero">
+            <div class="hero-content">
+                <h1>About Us</h1>
+                <p>Crafting exceptional coffee experiences since 2025</p>
+            </div>
+        </section>
+
+        <section class="about-content">
+            <div class="about-section">
+                <div class="about-text">
+                    <h2>Our Journey</h2>
+                    <p>Founded in 2025, BrewJoo began as a small coffee cart in downtown Seattle. Our founder, Maria Jonessa, had a vision to bring exceptional coffee experiences to coffee lovers everywhere. What started as a passion project has grown into a community of coffee enthusiasts dedicated to sourcing and roasting the finest beans from around the world.</p>
+                </div>
+                <div class="about-image">
+                    <img src="JOURBEY.jpg" alt="BrewJoo Journey">
+                </div>
+            </div>
+
+            <div class="about-section reverse">
+                <div class="about-text">
+                    <h2>Our Process</h2>
+                    <p>Every bean we source is carefully selected through direct trade relationships with farmers. Our master roasters bring out the unique characteristics of each origin through small-batch roasting. We believe in sustainable practices and ensuring fair compensation for our farming partners.</p>
+                </div>
+                <div class="about-image">
+                    <img src="ROSATING PROC.jpg" alt="Coffee Roasting Process">
+                </div>
+            </div>
+
+            <div class="about-values">
+                <h2>Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>Passion</h3>
+                        <p>We're passionate about creating the perfect cup of coffee</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Community</h3>
+                        <p>Building relationships with farmers and customers</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Sustainability</h3>
+                        <p>Committed to environmentally responsible practices</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-star"></i>
+                        <h3>Quality</h3>
+                        <p>Never compromising on the quality of our products</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-section">
+                <h2>Meet Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="2.jpg" alt="Maria Jonessa">
+                        <h3>Maria Jonessa</h3>
+                        <p>Founder & CEO</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="3.jpg" alt="Mike Rodriguez">
+                        <h3>Mike Rodriguez</h3>
+                        <p>Head Roaster</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="4.jpg" alt="Kim Qo">
+                        <h3>Kim Qo</h3>
+                        <p>Coffee Sourcing Director</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    
+</body>
+</html> 

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - BrewJoo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/user-dashboard.css">
+</head>
+<body>
+    <div id="overlay"></div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>BrewJoo</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop Coffee</a>
+                <a href="categories.html">Collections</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="user.html#cart" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="#" class="user-icon" id="user-dropdown-toggle">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <div class="dropdown-tabs">
+                            <div class="dropdown-tab active" data-form="login">Login</div>
+                            <div class="dropdown-tab" data-form="register">Register</div>
+                        </div>
+                        <form class="dropdown-form active" id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="dropdown-submit">Login</button>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                            <div class="form-divider">or</div>
+                            <div class="social-login">
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </a>
+                            </div>
+                        </form>
+                        <form class="dropdown-form" id="register-form">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <button type="submit" class="dropdown-submit">Register</button>
+                            <div class="form-divider">or</div>
+                            <div class="social-login">
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menu-toggle">
+                    <div class="hamburger">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div id="header-placeholder"></div>
+
+    <main class="dashboard">
+        <aside class="dashboard-menu">
+            <div class="user-profile">
+                <div class="avatar-wrapper">
+                    <img src="assets/images/default-avatar.jpg" alt="User Avatar" id="avatar-preview-img">
+                    <label for="avatar-upload" class="avatar-upload-btn">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                    <input type="file" id="avatar-upload" accept="image/*" hidden>
+                </div>
+                <h2 id="user-name">Welcome back!</h2>
+            </div>
+            <nav>
+                <a href="#cart" data-section="cart" class="active">
+                    <i class="fas fa-shopping-cart"></i>
+                    Shopping Cart
+                </a>
+                <a href="#orders" data-section="orders">
+                    <i class="fas fa-box"></i>
+                    My Orders
+                </a>
+                <a href="#favorites" data-section="favorites">
+                    <i class="fas fa-heart"></i>
+                    Favorites
+                </a>
+                <a href="#subscriptions" data-section="subscriptions">
+                    <i class="fas fa-sync"></i>
+                    Subscriptions
+                </a>
+                <a href="#profile" data-section="profile">
+                    <i class="fas fa-user-circle"></i>
+                    Profile Settings
+                </a>
+            </nav>
+        </aside>
+
+        <div class="dashboard-content">
+            <section id="cart-section" class="dashboard-section active">
+                <div class="cart-section">
+                    <div class="cart-header">
+                        <h2>Shopping Cart</h2>
+                        <div class="cart-summary">
+                            <div class="cart-total">
+                                Total: <span id="cart-total-amount">₱0.00</span>
+                            </div>
+                            <button id="checkout-btn" class="checkout-btn hover-effect">
+                                <i class="fas fa-shopping-bag"></i>
+                                Proceed to Checkout
+                            </button>
+                        </div>
+                    </div>
+                    <div id="cart-items" class="cart-items">
+                        <!-- Cart items will be dynamically added here -->
+                    </div>
+                    <div class="empty-cart" id="empty-cart" style="display: none;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                        <a href="products.html" class="continue-shopping-btn hover-effect">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="orders-section" class="dashboard-section">
+                <div id="orders-list"></div>
+            </section>
+
+            <section id="favorites-section" class="dashboard-section">
+                <div id="favorites-grid"></div>
+            </section>
+
+            <section id="subscriptions-section" class="dashboard-section">
+                <div id="subscriptions-list"></div>
+            </section>
+
+            <section id="profile-section" class="dashboard-section">
+                <div class="profile-form-container">
+                    <h2>Profile Settings</h2>
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Shipping Address</label>
+                            <textarea id="address" name="address" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="save-btn hover-effect">
+                                <i class="fas fa-save"></i>
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/user.js"></script>
+    <script src="assets/js/cart.js"></script>
+</body>
+</html>
+
+<style>
+    /* Notification Styles */
+    .notification {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 1rem 2rem;
+        border-radius: 5px;
+        background-color: var(--card-bg);
+        color: var(--text-color);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .notification.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .notification.success {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .notification.error {
+        background-color: #f44336;
+        color: white;
+    }
+
+    .notification.info {
+        background-color: #2196F3;
+        color: white;
+    }
+
+    /* Cart Item Hover Effects */
+    .cart-item {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cart-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Quantity Controls Enhancement */
+    .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: var(--bg-color);
+        padding: 0.5rem;
+        border-radius: 5px;
+    }
+
+    .quantity-btn {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .quantity-btn:hover {
+        background-color: var(--primary-color-dark);
+    }
+
+    .quantity-input {
+        width: 50px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 0.3rem;
+        font-size: 1rem;
+    }
+
+    /* Remove Button Enhancement */
+    .remove-item {
+        color: var(--error-color);
+        background: none;
+        border: none;
+        padding: 0.5rem;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    .remove-item:hover {
+        color: var(--error-color-dark);
+    }
+
+    /* Checkout Button Enhancement */
+    .checkout-btn {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .checkout-btn:hover {
+        background-color: var(--primary-color-dark);
+    }
+
+    .checkout-btn:disabled {
+        background-color: var(--border-color);
+        cursor: not-allowed;
+    }
+
+    /* Empty Cart Enhancement */
+    .empty-cart {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-muted);
+    }
+
+    .empty-cart i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: var(--border-color);
+    }
+
+    .continue-shopping-btn {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 1rem 2rem;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+    }
+
+    .continue-shopping-btn:hover {
+        background-color: var(--primary-color-dark);
+    }
+
+    /* Responsive Enhancements */
+    @media (max-width: 768px) {
+        .cart-header {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-summary {
+            width: 100%;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .cart-item {
+            grid-template-columns: 80px 1fr;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+        }
+
+        .cart-item-details {
+            grid-column: 2;
+        }
+
+        .quantity-controls {
+            grid-column: 1 / -1;
+            justify-content: center;
+        }
+
+        .cart-item-total {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        .remove-item {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+        }
+    }
+
+    /* Cart Section Styles */
+    .cart-section {
+        padding: 2rem;
+        background-color: var(--bg-color);
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .cart-header h2 {
+        font-size: 1.8rem;
+        color: var(--text-color);
+        margin: 0;
+    }
+
+    .cart-summary {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .cart-total {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .checkout-btn {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .checkout-btn:hover {
+        background-color: var(--primary-color-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .checkout-btn:active {
+        transform: translateY(0);
+    }
+
+    .cart-items {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .cart-item {
+        display: grid;
+        grid-template-columns: 120px 2fr 1fr 1fr auto;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        background-color: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .cart-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-item-image {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-item-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .cart-item-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text-color);
+        margin: 0;
+    }
+
+    .cart-item-price {
+        font-size: 1.1rem;
+        color: var(--primary-color);
+        font-weight: 500;
+    }
+
+    .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        background-color: var(--bg-color);
+        padding: 0.5rem;
+        border-radius: 8px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .quantity-btn {
+        width: 36px;
+        height: 36px;
+        border: none;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    .quantity-btn:hover {
+        background-color: var(--primary-color-dark);
+        transform: scale(1.05);
+    }
+
+    .quantity-btn:active {
+        transform: scale(0.95);
+    }
+
+    .quantity-input {
+        width: 60px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 0.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-color);
+        background-color: white;
+    }
+
+    .quantity-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.1);
+    }
+
+    .cart-item-total {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .remove-item {
+        color: var(--error-color);
+        background: none;
+        border: none;
+        padding: 0.8rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border-radius: 6px;
+    }
+
+    .remove-item:hover {
+        color: var(--error-color-dark);
+        background-color: rgba(var(--error-color-rgb), 0.1);
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 4rem 2rem;
+        background-color: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .empty-cart i {
+        font-size: 5rem;
+        color: var(--border-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .empty-cart p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+    }
+
+    .continue-shopping-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 1rem 2rem;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .continue-shopping-btn:hover {
+        background-color: var(--primary-color-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Notification Styles */
+    .notification {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        background-color: var(--card-bg);
+        color: var(--text-color);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        z-index: 1000;
+        min-width: 300px;
+    }
+
+    .notification i {
+        font-size: 1.2rem;
+    }
+
+    .notification.success {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .notification.error {
+        background-color: #f44336;
+        color: white;
+    }
+
+    .notification.info {
+        background-color: #2196F3;
+        color: white;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+        .cart-item {
+            grid-template-columns: 100px 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+        }
+
+        .quantity-controls {
+            grid-column: 2;
+        }
+
+        .cart-item-total {
+            grid-column: 3;
+        }
+
+        .remove-item {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .cart-header {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .cart-summary {
+            width: 100%;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .cart-item {
+            grid-template-columns: 80px 1fr;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+        }
+
+        .cart-item-details {
+            grid-column: 2;
+        }
+
+        .quantity-controls {
+            grid-column: 1 / -1;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .cart-item-total {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .remove-item {
+            top: 0.5rem;
+            right: 0.5rem;
+        }
+    }
+
+    /* Dark Mode Support */
+    @media (prefers-color-scheme: dark) {
+        .cart-item {
+            background-color: var(--card-bg-dark);
+        }
+
+        .quantity-input {
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+        }
+
+        .empty-cart {
+            background-color: var(--card-bg-dark);
+        }
+
+        .notification {
+            background-color: var(--card-bg-dark);
+            color: var(--text-color-dark);
+        }
+    }
+</style> 

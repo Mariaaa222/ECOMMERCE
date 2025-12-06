@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - BrewJoo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/categories.css">
+</head>
+<body>
+    <div id="overlay"></div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>BrewJoo</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop Coffee</a>
+                <a href="categories.html" class="active">Collections</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="user.html#cart" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="#" class="user-icon" id="user-dropdown-toggle">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <div class="form-header">
+                            <button type="button" class="form-close" id="form-close"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="dropdown-tabs">
+                            <div class="dropdown-tab active" data-form="login">Login</div>
+                            <div class="dropdown-tab" data-form="register">Register</div>
+                        </div>
+                        <form class="dropdown-form active" id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="dropdown-submit">Login</button>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                            <div class="form-divider">or</div>
+                            <div class="social-login">
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </a>
+                            </div>
+                        </form>
+                        <form class="dropdown-form" id="register-form">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <button type="submit" class="dropdown-submit">Register</button>
+                            <div class="form-divider">or</div>
+                            <div class="social-login">
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <i class="fab fa-facebook-f"></i>
+                                    Facebook
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="form-backdrop"></div>
+                </div>
+                <button class="menu-toggle" id="menu-toggle">
+                    <div class="hamburger">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="categories-hero">
+            <div class="hero-content">
+                <h1>Coffee Collections</h1>
+                <p>Discover our carefully curated coffee categories, each offering unique flavors and experiences</p>
+            </div>
+        </section>
+
+        <section class="featured-collections">
+            <h2>Featured Collections</h2>
+            <div class="collections-grid">
+                <!-- Featured collections will be loaded dynamically -->
+            </div>
+        </section>
+
+        <section class="category-filters">
+            <div class="filter-group">
+                <label for="roast-filter">Filter by Roast Level:</label>
+                <select id="roast-filter">
+                    <option value="">All Roasts</option>
+                    <option value="light">Light Roast</option>
+                    <option value="medium">Medium Roast</option>
+                    <option value="dark">Dark Roast</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="origin-filter">Filter by Origin:</label>
+                <select id="origin-filter">
+                    <option value="">All Origins</option>
+                    <option value="batangas">Batangas</option>
+                    <option value="benguet">Benguet</option>
+                    <option value="sagada">Sagada</option>
+                    <option value="bukidnon">Bukidnon</option>
+                    <option value="davao">Davao</option>
+                </select>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/categories.js"></script>
+</body>
+</html> 
